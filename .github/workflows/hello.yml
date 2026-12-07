@@ -10,16 +10,19 @@ jobs:
       - name: hello world
         run: echo "cloning application code"
   build:
+    needs: clone
     runs-on: ubuntu-latest
     steps:
       - name: hello world
         run: echo "building application code"
   test:
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - name: hello world
         run: echo "testing application code" 
   deploy:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - name: hello world
