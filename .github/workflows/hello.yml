@@ -1,10 +1,26 @@
 name: test
 on:
-  workflow_dispatch: 
+  push:
+    branches:
+      - main
 jobs:
-  test-job:
-    name: Test Job
+  clone:
     runs-on: ubuntu-latest
     steps:
       - name: hello world
-        run: echo "Hello, form GitHib Action pipeline!"
+        run: echo "cloning application code"
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: hello world
+        run: echo "building application code"
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: hello world
+        run: echo "testing application code" 
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: hello world
+        run: echo "deploying application code"                       
