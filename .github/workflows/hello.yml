@@ -1,29 +1,24 @@
-name: test
+name: Maven CI
 on:
   push:
     branches:
       - main
 jobs:
-  clone:
+  maven-build:
     runs-on: ubuntu-latest
     steps:
-      - name: hello world
-        run: echo "cloning application code"
-  build:
-    needs: clone
-    runs-on: ubuntu-latest
-    steps:
-      - name: hello world
-        run: echo "building application code"
-  test:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: hello world
-        run: echo "testing application code" 
-  deploy:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - name: hello world
-        run: echo "deploying application code"                       
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: java setup
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+
+      - name: Build with Maven
+        run: mvn clean
+
+      - name: Run tests
+        run: mvn test
