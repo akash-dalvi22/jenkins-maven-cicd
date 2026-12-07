@@ -1,0 +1,10 @@
+name: test
+on:
+  workflow_dispatch: 
+jobs:
+  test-job:
+    name: Test Job
+    runs-on: ubuntu-latest
+    steps:
+      - name: hello world
+        run: echo "Hello, form GitHib Action pipeline!"
